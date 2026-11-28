@@ -27,7 +27,7 @@
 - `package.json` を書き換える
   - `name` を `@nagiyu/<パッケージ名>` にする
   - `description` を書く
-  - `repository.url` を、このリポジトリの URL にする。provenance の照合に使われるので、食い違うと publish が失敗する
+  - `repository.url` を、このリポジトリの URL と完全に一致させる。Trusted Publisher と provenance の照合に使われるので、食い違うと publish が失敗する
   - `files` に、配るファイルを足す
   - 書き換えたら `npm install` を実行して、`package-lock.json` を合わせる
 - `README.md` の、リポジトリ名と説明を書き換える
@@ -37,13 +37,15 @@
 
 ### npmjs.com の設定
 
-publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `npm-publish.yml` を呼んで行う。トークンは使わず、trusted publishing (OIDC) で出す。
+publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `npm-publish.yml` を呼んで行う。ふだんはトークンを使わず、trusted publishing (OIDC) で出す。まだ無いパッケージには Trusted Publisher を登録できないので、初回だけトークンで出す。
 
-- 初回だけ、手元で `npm publish --access public` を実行して、パッケージを作る。Trusted Publisher は公開済みのパッケージの設定画面で登録するため
-- npmjs.com のパッケージの Settings → Trusted Publisher に、GitHub Actions として次を登録する
-  - Organization or user: `nagiyu`
-  - Repository: このリポジトリの名前
-  - Workflow filename: `publish.yml`
+1. 初回の publish だけ、npmjs.com で一時的なトークンを作ってリポジトリの secret に置き、CI で出す
+2. npmjs.com のパッケージの Settings → Trusted Publisher に、GitHub Actions として次を登録する
+   - Organization or user: `nagiyu`
+   - Repository: このリポジトリの名前
+   - Workflow filename: `publish.yml` (登録に使うので、ファイル名を変えない)
+   - allowed actions に `npm publish` を付ける。付けないと publish が 403 になる
+3. トークンを npmjs.com で消し、リポジトリの secret も消す
 
 ## ブランチとリリース
 
