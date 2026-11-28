@@ -52,7 +52,6 @@ publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `
 - 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
 - リリースするときは、`develop` から `release/vX.Y.Z` を切って `package.json` の `version` を上げ (`npm version X.Y.Z --no-git-tag-version` で `package-lock.json` もそろう)、`master` へ PR を出す
 - `master` に入ると、その版が未公開なら npmjs.com へ publish される。公開済みなら何もしない
-- 当面は 0.x で出す
 - 依存には、ほかのパッケージの公開済みの版だけを使う
 - 考え方は nagiyu-platform の [ブランチの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/branching.md) と同じ
 
