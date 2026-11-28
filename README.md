@@ -39,13 +39,13 @@
 
 publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `npm-publish.yml` を呼んで行う。ふだんはトークンを使わず、trusted publishing (OIDC) で出す。まだ無いパッケージには Trusted Publisher を登録できないので、初回だけトークンで出す。
 
-1. 初回の publish だけ、npmjs.com で一時的なトークンを作ってリポジトリの secret に置き、CI で出す
+1. 初回の publish だけ、npmjs.com で一時的なトークンを作ってリポジトリの secret `NPM_TOKEN` に置き、CI で出す。`publish.yml` は書き換えなくてよい (secret があればトークンで、無ければ OIDC で出る)
 2. npmjs.com のパッケージの Settings → Trusted Publisher に、GitHub Actions として次を登録する
    - Organization or user: `nagiyu`
    - Repository: このリポジトリの名前
    - Workflow filename: `publish.yml` (登録に使うので、ファイル名を変えない)
    - allowed actions に `npm publish` を付ける。付けないと publish が 403 になる
-3. トークンを npmjs.com で消し、リポジトリの secret も消す
+3. トークンを npmjs.com で消し、リポジトリの secret `NPM_TOKEN` も消す
 
 ## ブランチとリリース
 
