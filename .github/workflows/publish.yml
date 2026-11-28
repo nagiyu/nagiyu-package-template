@@ -1,0 +1,17 @@
+name: publish
+
+# master に入った package.json の版が未公開なら、npmjs.com へ publish する。
+# npmjs.com の Trusted Publisher は、このファイル名 (publish.yml) とリポジトリで照合される
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    # テンプレート自体には仮の package.json しかないので publish しない
+    if: github.repository != 'nagiyu/nagiyu-package-template'
+    uses: nagiyu/nagiyu-workflows/.github/workflows/npm-publish.yml@v0.1.0
