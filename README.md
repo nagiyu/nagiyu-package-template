@@ -53,6 +53,7 @@ publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `
 
 ## ブランチとリリース
 
+- テンプレートのリポジトリ (nagiyu-package-template) 自体は版を持たず、`develop` だけを持つ。`master` が無いのは意図どおりで、以下はテンプレートから作ったリポジトリの決まりである
 - 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
 - リリースするときは、`develop` から `release/vX.Y.Z` を切って `package.json` の `version` を上げ (`npm version X.Y.Z --no-git-tag-version` で `package-lock.json` もそろう)、`master` へ PR を出す
 - `master` に入ると、その版が未公開なら npmjs.com へ publish される。公開済みなら何もしない
