@@ -33,7 +33,7 @@
 - `docs/package.md` を書く。docs は必須で、消さない
   - このパッケージが配るものと、使う側が当てにしてよいことと、その理由を書く。README は入れ方と使い方の例を書き、docs は配るものの仕様と理由を書く
   - `sources` に、配るファイルを足す
-  - 本文を書いたうえで、`sources_hash` を今のコードから計算して書く。計算の仕方は nagiyu/nagiyu-workflows の README (`docs-sources.yml`) にある。`package.json` を書き換えた時点で PR の検査が落ちるので、それまでに書く
+  - 本文を書いたうえで、`sources_hash` を今のコードから計算して書く。計算の仕方は nagiyu/nagiyu-workflows の README (`docs-sources`) にある。`package.json` を書き換えた時点で PR の検査が落ちるので、それまでに書く
 - `README.md` の、リポジトリ名と説明を書き換える
 - `CLAUDE.md` の「このリポジトリ固有のこと」を埋める
 - `CODEOWNERS` を見直す
