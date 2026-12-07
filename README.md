@@ -20,6 +20,7 @@
 - Settings → General
   - Default branch を `develop` にする
   - Pull Requests → Automatically delete head branches を ON にする
+- Settings → Pages → Build and deployment の Source を「GitHub Actions」にする。docs のサイトの公開に要る
 - Settings → Rules → Rulesets で、ブランチの保護を設定する
 
 ### ファイル
@@ -34,6 +35,8 @@
   - このパッケージが配るものと、使う側が当てにしてよいことと、その理由を書く。README は入れ方と使い方の例を書き、docs は配るものの仕様と理由を書く
   - `sources` に、配るファイルを足す
   - 本文を書いたうえで、`sources_hash` を今のコードから計算して書く。計算の仕方は nagiyu/nagiyu-workflows の README (`docs-sources`) にある。`package.json` を書き換えた時点で PR の検査が落ちるので、それまでに書く
+- `docs/README.md` (docs のサイトのホーム) の、リポジトリ名と説明を書き換える
+- `docs-site/src/constants.ts` の `REPOSITORY_NAME` を、このリポジトリの名前にする。サイトの公開先のパスと、出典のリンク先は、ここから作る
 - `README.md` の、リポジトリ名と説明を書き換える
 - `CLAUDE.md` の「このリポジトリ固有のこと」を埋める
 - `CODEOWNERS` を見直す
@@ -50,6 +53,15 @@ publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `
    - Workflow filename: `publish.yml` (登録に使うので、ファイル名を変えない)
    - allowed actions に `npm publish` を付ける。付けないと publish が 403 になる
 3. トークンを npmjs.com で消し、リポジトリの secret `NPM_TOKEN` も消す
+
+## docs のサイト
+
+`docs/` の文書を、VitePress のサイト (`docs-site/`) で、このリポジトリの GitHub Pages に公開する。公開先は `https://nagiyu.github.io/<リポジトリ名>/`。
+
+- PR では、`.github/workflows/check.yml` の `docs-site` ジョブが、サイトの lint・整形・テスト・型・ビルドを確かめる。文書が `docs/layout.json` の配置に当たらないと、ビルドが落ちる
+- `develop` への push で、`.github/workflows/docs-pages-deploy.yml` が公開する。テンプレートのリポジトリ自体は、読ませる文書が無いので公開しない
+- `docs-site/` は、ルートとは別の npm プロジェクトである。サイトの依存を、配るパッケージの依存と lockfile に混ぜないためである
+- 手元で見るときは、`docs-site/` で `npm ci` と `npm run dev` を実行する
 
 ## ブランチとリリース
 
