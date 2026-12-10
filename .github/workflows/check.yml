@@ -3,7 +3,7 @@ name: check
 # PR で、docs のサイト (docs-site/) を検査する。パッケージの検査は、テンプレートから作ったリポジトリで、ここにジョブを足す
 on:
   pull_request:
-    branches: [develop, master]
+    branches: [develop, master, 'integration/**']
 
 permissions:
   contents: read
